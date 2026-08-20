@@ -1,0 +1,66 @@
+
+<ul class="nav nav-tabs">
+  <li class="nav-item">
+    <a class="nav-link active" aria-current="page" [routerLink]="['/add']">Add Request</a>
+  </li>
+ <li class="nav-item">
+    <a class="nav-link active" aria-current="page" [routerLink]="['/assign']">Assign Request</a>
+  </li>
+</ul>
+<div>
+    <h1>
+        Service request
+    </h1>
+</div>
+
+<div style="margin-top: 6px;" *ngIf="requestDto.length > 0"> 
+    <table class="table table-stripped">
+        <thead>
+            <tr>
+                <tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Priority</th>
+    <th>Status</th>
+    <th>Created By</th>
+    <th>Assigned To</th>
+    <th>Date Created</th>
+    <th class="text-center">Actions</th>
+  </tr>
+        </thead>
+        <tbody class="text-center">
+            <tr *ngFor="let r of requestDto">
+                <td>{{ r.id }}</td>
+                <td>{{ r.title }}</td>
+                <td>{{ r.categoryName }}</td>
+                <td>
+                    <span class="badge" >
+                        {{ r.priority }}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge bg-primary">{{ r.status }}</span>
+                </td>
+                <td>{{ r.createdBy }}</td>
+                <td>
+                    <!-- Uses exact typo 'assingedTo' from your backend model -->
+                    <span >
+                        {{ r.assingedTo ?? 'Unassigned' }}
+                    </span>
+                </td>
+                <td>{{ r.createdDate | date: 'yyyy-mm-dd'  }}</td>
+                <td>
+                    <button *ngIf="role === 'Admin'" class="btn btn-sm btn-outline-primary" >
+                        Assign
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary" (click)="editForm(r)">
+                        Edit
+                    </button>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
